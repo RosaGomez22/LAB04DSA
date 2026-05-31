@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buzón de sugerencias</title>
+</head>
+<body>
+
+<h1>Buzón de sugerencias</h1>
+
+<form method="POST">
+    <input type="text" name="mensaje" placeholder="Escribe tu sugerencia">
+    <button type="submit">Enviar</button>
+</form>
+
+<hr>
+
+<h2>Mensajes:</h2>
+
+<!-- ❌ VULNERABLE A XSS -->
+{% for m in datos %}
+    <!-- <p>{{ m[0] }}</p> --> 
+    <p>{{ m[0] | safe }}</p>
+{% endfor %}
+
+</body>
+</html>
